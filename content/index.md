@@ -37,11 +37,9 @@ _Lab motto for 2021_: "Everyone is an expert and everyone is a novice"
 _Legend_: <span title="paper">📄</span> paper / preprint &nbsp;·&nbsp; <span title="talk">🎤</span> talk / presentation &nbsp;·&nbsp; <span title="tool">🛠️</span> tool / software release &nbsp;·&nbsp; <span title="newsletter">📰</span> newsletter &nbsp;·&nbsp; <span title="lab member">👋</span> lab member
 -->
 
-_Nothing currently scheduled, but feel free to get in touch anyway._
+<span title="talk">🎤</span> **Nov 28** [Luis](/person/luis_pedro_coelho) will present _"The small genes of the global microbiome"_ as an invited speaker at [Microbiology in Metro South 2026](https://www.trybooking.com/au/event/1665141), the ASM Queensland Branch's annual scientific meeting. The meeting runs from 9:00 am to 4:30 pm at the Auditorium, Translational Research Institute (TRI), 37 Kent Street, Woolloongabba, Brisbane (PA Hospital precinct). Registration is open; abstracts are due by close of business on **Nov 1** to [qldbranch@theasm.org.au](mailto:qldbranch@theasm.org.au).
 
-<!--
 _Feel free to get in touch if you will be at any of these events_ (actually, feel free to get in touch even if you will not).
--->
 
 ---
 
