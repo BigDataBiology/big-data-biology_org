@@ -48,6 +48,8 @@ See our [publications page](papers/) for recent publications.
 
 ### 2026
 
+<span title="paper">📄</span> **Nov 25** Our paper on [a long-read metagenomic catalog of near-finished bacterial genomes from Shanghai pet dogs](/paper/2026_sh_dogs), led by [Anna Cuscó](/person/anna_cusco), has been published in [Genome Biology](https://doi.org/10.1186/s13059-026-04360-z).
+
 <span title="tool">🛠️</span> **Nov 15** [SemiBin 2.6.1](/software/semibin) released! A bugfix release for long-read binning (`bin_long`): marker gene detection ran on a partially written FASTA file, which silently used an incomplete set of contigs on most filesystems and failed outright on GPFS-style HPC filesystems. Thanks to [Matthias Bernt](https://github.com/bernt-matthias) for the fix, see the [ChangeLog](https://semibin.readthedocs.io/en/latest/whatsnew/#version-261).
 
 <span title="tool">🛠️</span> **Oct 14** [SemiBin 2.6.0](/software/semibin) released! It adds shell tab completion for `SemiBin2`, fixes several bugs that made SemiBin fail late with an obscure error instead of stopping early with a clear message, and fixes loading old-format models with PyTorch ≥2.6. It now requires Python ≥3.11, pandas ≥3, and PyTorch ≥2.4 (stay on 2.5.0 if you need Python 3.10 or pandas 2), see the [ChangeLog](https://semibin.readthedocs.io/en/latest/whatsnew/#version-260).
@@ -134,7 +136,7 @@ See our [publications page](papers/) for recent publications.
 
 <span title="newsletter">📰</span> **Sep 24** [BDB-Lab September 2025 newsletter](https://bigdatabiology.substack.com/p/bdb-lab-september-2025-updates) posted. Our newsletters are published quarterly (never more, never less).
 
-<span title="paper">📄</span> **Sep 17** New preprint on pet dog gut microbiomes is online: [Capturing global pet dog gut microbial diversity and hundreds of near-finished bacterial genomes by using long-read metagenomics in a Shanghai cohort](/paper/2025_sh_dogs).
+<span title="paper">📄</span> **Sep 17** New preprint on pet dog gut microbiomes is online: [Capturing global pet dog gut microbial diversity and hundreds of near-finished bacterial genomes by using long-read metagenomics in a Shanghai cohort](/paper/2026_sh_dogs).
 
 **Sep 16-19** [Luis](/person/luis_pedro_coelho) was at the [EMBL Human Microbiome Symposium](https://www.embl.org/about/info/course-and-conference-office/events/ees25-08/).
 

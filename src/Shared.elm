@@ -169,10 +169,10 @@ view sharedData page model toMsg pageView =
                                                 }
                                             ]
                                         },showrecentpaper {
-                                            title = "Capturing global pet dog gut microbial diversity and hundreds of near-finished bacterial genomes by using long-read metagenomics in a Shanghai cohort",
-                                            doi = "10.1101/2025.09.17.676595",
-                                            journal = "bioRxiv",
-                                            status = Lab.Preprint,
+                                            title = "A long-read metagenomic catalog of near-finished bacterial genomes from Shanghai pet dogs captures gut microbial diversity across geographically distinct cohorts",
+                                            doi = "10.1186/s13059-026-04360-z",
+                                            journal = "Genome Biology",
+                                            status = Lab.Published,
                                             firstauthors = [
                                                 {
                                                     name = "Anna Cuscó",

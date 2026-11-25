@@ -29,7 +29,7 @@ See: [A catalog of small proteins from the global microbiome](/paper/2024_GMSC).
 
 The [Shanghai Dog MAGs viewer](https://sh-dog-mags.big-data-biology.org/) is a companion website for our study on pet dog gut microbiomes using long-read metagenomics, providing access to 2,676 MAGs representing 320 bacterial species from 51 urban pet dogs in Shanghai.
 
-See: [Capturing global pet dog gut microbial diversity and hundreds of near-finished bacterial genomes by using long-read metagenomics in a Shanghai cohort](/paper/2025_sh_dogs).
+See: [A long-read metagenomic catalog of near-finished bacterial genomes from Shanghai pet dogs captures gut microbial diversity across geographically distinct cohorts](/paper/2026_sh_dogs).
 
 # Urban Soil MAGs
 
