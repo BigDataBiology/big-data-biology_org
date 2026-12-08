@@ -32,10 +32,61 @@ profiling of metagenomes.
 
 ## Latest release
 
-The current version is **NGLess 1.6.0** (released August 4, 2026).
+The current version is **NGLess 1.6.2** (released December 8, 2026), a
+performance release: when run with several threads (`ngless -j N`),
+`preprocess`, `select`, and `count` are much faster. Some timings, all with
+`-j8`:
 
-Starting with this version, NGLess is written in Rust: versions up to 1.5 were
-written in Haskell and 1.6 replaces that implementation entirely. The motivation
+                                            1.6.1      1.6.2
+    preprocess (paired-end sample)          1m46s  ->  13s
+    select (8M-record BAM file)              8.9s  ->  3.8s
+    select ... using |mr|: (same file)        33s  ->  8.8s
+    count against a GFF (same file)       54-63s  ->  43s
+
+The output does not change: it is the same at any thread count, and the same
+as in 1.6.1. Upgrading is recommended and scripts do not need to be changed
+(existing pixi environments pick up 1.6.2 with `pixi update`). If you have not
+been using `-j`, now is a good time to try it.
+
+- `preprocess`: reads are now parsed on the worker threads (previously, a
+  single thread parsed all of them), and NGLess now uses the mimalloc memory
+  allocator (with the system allocator, the threads spent most of their time
+  waiting on each other). The input QC statistics are collected in the same
+  pass instead of reading every input file again, and gzip decompression is
+  faster.
+- `select` and `count`: SAM/BAM records are now parsed on the worker threads.
+  The block form of `select` (`select(...) using |mr|: ...`), which used to run
+  on a single thread, now runs in parallel. About 25s of the `count` time above
+  is spent loading the GFF annotation, which is not parallelised yet.
+- Intermediate files are compressed with multi-threaded zstd.
+
+One output change: SAM files whose lines have only the 11 mandatory columns
+(no optional fields) were misread, as their qualities were taken to be an
+optional field. `as_reads()` therefore produced reads with empty qualities, and
+`select` wrote the lines back with an empty QUAL column followed by the
+qualities (which is not valid SAM). Such lines are now read correctly and
+written back unchanged. SAM files produced by mappers always include optional
+fields, so they are not affected.
+
+Other fixes: `ngless -p` now prints plain values (e.g., `ngless -pe '1 + 2'`
+prints `3`) and `write()` accepts plain values when writing to `STDOUT`; user
+configuration files (`~/.ngless.conf` and `~/.config/ngless.conf`) now take
+precedence over `/etc/ngless.conf`, as documented; and `--export-cwl` once
+again generates the CWL tool's inputs from the script's use of `ARGV`. See the
+[changelog](https://ngless.readthedocs.io/en/latest/whatsnew.html#version-1-6-2)
+for the complete list.
+
+NGLess 1.6.1 (released September 18, 2026) gave binary operators the usual
+precedence and left associativity, as in Python (previously, `2 * 3 + 1`
+evaluated to 8; it is now 7), added the binary subtraction operator (`-`),
+fixed arithmetic on doubles, and made `ngless --check-install` check that the
+external tools can be found, see the
+[changelog](https://ngless.readthedocs.io/en/latest/whatsnew.html#version-1-6-1).
+
+### NGLess 1.6.0
+
+NGLess 1.6.0 was released on August 4, 2026. Starting with this version,
+NGLess is written in Rust: versions up to 1.5 were written in Haskell and 1.6 replaces that implementation entirely. The motivation
 was to simplify building, installing, and contributing to NGLess, rather than to
 change what it does. NGLess 1.6 is intended as a compatible replacement for 1.5:
 the same scripts should produce the same results (if you hit a discrepancy,
