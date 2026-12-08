@@ -17,17 +17,39 @@ original version.
 
 ## Latest release
 
-The current version is **SemiBin 2.6.1** (released November 15, 2026), a
-bugfix release for long-read binning. `bin_long` ran the ORF finder and HMMER
+The current version is **SemiBin 2.6.2** (released December 8, 2026), a small
+bugfix release with three fixes:
+
+- `multi_easy_bin --no-recluster` (with short reads) crashed with a
+  `FileNotFoundError` at the very end of the run, after every sample had been
+  trained and binned, because it looked for each sample's bins in
+  `output_prerecluster_bins/` instead of `output_bins/`. The same crash
+  happened with `--write-pre-reclustering-bins` when a sample produced no bins
+  before reclustering. If you hit this, your bins were not lost: they are in
+  `samples/<sample>/output_bins/` (only the final copy into `bins/` failed).
+- `multi_easy_bin` never cleared the combined `bins/` directory, so rerunning
+  into the same output directory left bins from the previous run mixed in with
+  the new ones. The directory is now removed (with a warning) before the new
+  bins are copied in, as was already done for each sample's own bin
+  directories.
+- `bin_long` never reused the marker gene results cached in the output
+  directory (`markers.hmmout`), so every rerun repeated ORF finding and
+  hmmsearch (and logged a misleading warning that the inputs had changed).
+  Reruns now reuse the cache; results are unchanged, this only saves time.
+
+If you use `multi_easy_bin` with `--no-recluster`, or rerun `multi_easy_bin`
+into an existing output directory, upgrading is recommended. There are no
+other changes from 2.6.1.
+
+SemiBin 2.6.1 (released November 15, 2026) was a bugfix release for long-read
+binning. `bin_long` ran the ORF finder and HMMER
 on a temporary FASTA file that had not yet been fully written to disk, so
 marker gene detection silently used an incomplete set of contigs on most
 filesystems; on GPFS-style parallel filesystems (common on HPC clusters), or
 with very small inputs, the run aborted with a `contigs.faa is empty or
-misformatted` error. If you use `bin_long` (or `single_easy_bin`/`multi_easy_bin`
-with `--sequencing-type long_read` or `hybrid`), upgrading is recommended.
-Thanks to [Matthias Bernt](https://github.com/bernt-matthias) for diagnosing
-and fixing this ([PR #230](https://github.com/BigDataBiology/SemiBin/pull/230)).
-There are no other changes from 2.6.0.
+misformatted` error. Thanks to [Matthias
+Bernt](https://github.com/bernt-matthias) for diagnosing and fixing this ([PR
+#230](https://github.com/BigDataBiology/SemiBin/pull/230)).
 
 SemiBin 2.6.0 (released October 14, 2026) raised the minimum requirements to
 Python 3.11, pandas 3, and PyTorch 2.4 (pixi and conda handle this for you; if

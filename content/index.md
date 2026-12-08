@@ -48,6 +48,8 @@ See our [publications page](papers/) for recent publications.
 
 ### 2026
 
+<span title="tool">🛠️</span> **Dec 8** [SemiBin 2.6.2](/software/semibin) released! A bugfix release: `multi_easy_bin --no-recluster` no longer crashes at the very end of the run (when copying the final bins), rerunning `multi_easy_bin` into an existing output directory no longer leaves stale bins from the previous run in `bins/`, and `bin_long` now reuses cached marker gene results on reruns, see the [ChangeLog](https://semibin.readthedocs.io/en/latest/whatsnew/#version-262).
+
 <span title="paper">📄</span> **Nov 25** Our paper on [a long-read metagenomic catalog of near-finished bacterial genomes from Shanghai pet dogs](/paper/2026_sh_dogs), led by [Anna Cuscó](/person/anna_cusco), has been published in [Genome Biology](https://doi.org/10.1186/s13059-026-04360-z).
 
 <span title="tool">🛠️</span> **Nov 15** [SemiBin 2.6.1](/software/semibin) released! A bugfix release for long-read binning (`bin_long`): marker gene detection ran on a partially written FASTA file, which silently used an incomplete set of contigs on most filesystems and failed outright on GPFS-style HPC filesystems. Thanks to [Matthias Bernt](https://github.com/bernt-matthias) for the fix, see the [ChangeLog](https://semibin.readthedocs.io/en/latest/whatsnew/#version-261).
