@@ -147,6 +147,17 @@ view sharedData page model toMsg pageView =
                                         [HtmlAttr.class "sidebar-group"]
 
                                         [showrecentpaper {
+                                            title = "A long-read metagenomic catalog of near-finished bacterial genomes from Shanghai pet dogs captures gut microbial diversity across geographically distinct cohorts",
+                                            doi = "10.1186/s13059-026-04360-z",
+                                            journal = "Genome Biology",
+                                            status = Lab.Published,
+                                            firstauthors = [
+                                                {
+                                                    name = "Anna Cuscó",
+                                                    slug = "anna_cusco"
+                                                }
+                                            ]
+                                        },showrecentpaper {
                                             title = "The elusive resistome: a global comparison reveals large discrepancies among detection pipelines",
                                             doi = "10.64898/2026.05.11.724158",
                                             journal = "bioRxiv",
@@ -166,17 +177,6 @@ view sharedData page model toMsg pageView =
                                                 {
                                                     name = "Yiqian Duan",
                                                     slug = "Yiqian_Duan"
-                                                }
-                                            ]
-                                        },showrecentpaper {
-                                            title = "A long-read metagenomic catalog of near-finished bacterial genomes from Shanghai pet dogs captures gut microbial diversity across geographically distinct cohorts",
-                                            doi = "10.1186/s13059-026-04360-z",
-                                            journal = "Genome Biology",
-                                            status = Lab.Published,
-                                            firstauthors = [
-                                                {
-                                                    name = "Anna Cuscó",
-                                                    slug = "anna_cusco"
                                                 }
                                             ]
                                         },showrecentpaper {
